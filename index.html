@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Illuminati never left?</title>
+<style>
+  body { margin:0; background:#1d1440; color:#f3e9c6; font:18px/1.6 Georgia, serif; }
+  main { max-width:600px; margin:auto; padding:20px; }
+  h1 { font-size:2.4rem; line-height:1.1; text-align:center; }
+  section { margin:56px 0; }
+  button, input { font:inherit; padding:10px 14px; margin:4px 4px 4px 0; border:2px solid #e8c14a; border-radius:4px; background:transparent; color:inherit; }
+  button { cursor:pointer; }
+  button:hover { background:#e8c14a; color:#1d1440; }
+  .pyramid { width:220px; height:190px; margin:auto; background:#e8c14a; clip-path:polygon(50% 0,100% 100%,0 100%); position:relative; }
+  .eye { position:absolute; left:75px; top:80px; width:70px; height:36px; border-radius:50%; background:#fff; }
+  .pupil { position:absolute; left:24px; top:7px; width:22px; height:22px; border-radius:50%; background:#1d1440; transition:transform .15s; }
+  .truth { color:#9fe0d0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="pyramid"><div class="eye"><div class="pupil" id="pupil"></div></div></div>
+  <h1>The Illuminati never left?</h1>
+  <p>A debate case that they control the world. Read the claim, then dare to check it.</p>
+
+  <section>
+    <h2>Initiation</h2>
+    <p>Decode the password. Every letter was moved one step forward: <b>PXM</b></p>
+    <input id="code" aria-label="Password"> <button id="enter">Enter</button>
+    <p id="door" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>The real story</h2>
+    <p><b>1776:</b> Adam Weishaupt, a law professor in Ingolstadt, starts the group with a handful of students. Members take secret names and are promised hidden knowledge.</p>
+    <p><b>1780:</b> Baron Adolph Knigge joins and helps it grow to roughly 2,000 members.</p>
+    <p><b>1784 to 1785:</b> Bavaria's ruler bans secret societies. Police later seize papers and publish them.</p>
+    <p><b>1797:</b> After the French Revolution, writers such as Augustin Barruel and John Robison blame the Illuminati. The legend takes off.</p>
+    <p><b>1975:</b> The Illuminatus! novels turn it into pop culture.</p>
+  </section>
+
+  <section id="clues"></section>
+
+  <section>
+    <h2>Game: spread the rumour</h2>
+    <p>You start with 1 believer. Each round, every believer tells friends.</p>
+    <label>Friends told by each: <b id="nText">2</b> <input type="range" id="n" min="1" max="5" value="2"></label><br>
+    <button id="spread">Whisper</button> <button id="reset">Start again</button>
+    <p id="crowd" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Trial: true or made up?</h2>
+    <p id="q"></p>
+    <button id="yes">True</button><button id="no">Made up</button>
+    <p id="fb" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Hunt the eye</h2>
+    <p>One eye hides among the triangles. Find five as fast as you can.</p>
+    <button id="hunt">Start the hunt</button>
+    <div id="grid"></div>
+    <p id="time" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Get your secret name</h2>
+    <p>Members took old names. Type yours to get one.</p>
+    <input id="me" aria-label="Your name"> <button id="name">Reveal</button>
+    <p id="alias" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Cipher machine</h2>
+    <p>Write a secret message, then scramble it. Each pair of letters swaps places.</p>
+    <input id="msg" value="MEET AT MIDNIGHT" aria-label="Message"> <button id="mix">Scramble</button>
+    <p id="secret" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Build your own conspiracy</h2>
+    <p>Press the button and see how easy it is.</p>
+    <button id="make">Invent one</button>
+    <p id="theory" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+// The eye follows your pointer
+document.onpointermove = e => {
+  const x = (e.clientX / innerWidth - 0.5) * 24;
+  const y = (e.clientY / innerHeight - 0.5) * 8;
+  $('pupil').style.transform = `translate(${x}px, ${y}px)`;
+};
+
+// Password: PXM shifted back one letter is OWL
+$('enter').onclick = () => {
+  $('door').textContent = $('code').value.trim().toUpperCase() === 'OWL'
+    ? 'Welcome, initiate. The owl was one of their symbols.'
+    : 'Wrong. Move each letter one step back in the alphabet.';
+};
+
+// Each clue: title, claim, check
+const clues = [
+  ['1776', 'Founded in Bavaria on 1 May 1776. America declared independence two months later!', 'The group was real, but it was banned in the 1780s. The two events being close shows no link.'],
+  ['The dollar', 'A pyramid, a watching eye and 1776 in Roman numerals. They printed it!', '1776 marks the Declaration of Independence. The eye was a common symbol of God watching.'],
+  ['The bitten apple', 'The fruit of knowledge, and Illuminati means "the enlightened ones"!', 'The designer said the bite stops it looking like a cherry.'],
+  ['$666.66', 'The first Apple computer was sold at this price!', 'Steve Wozniak liked repeating digits.'],
+  ['No proof', 'The perfect secret society leaves no evidence!', 'A claim that no evidence could ever disprove cannot be tested.']
+];
+for (const [title, claim, check] of clues) {
+  const box = document.createElement('div');
+  box.innerHTML = `<h2>${title}</h2><p>${claim}</p><button>Check the proof</button><p class="truth" hidden>${check}</p>`;
+  box.querySelector('button').onclick = () => box.querySelector('.truth').hidden = false;
+  $('clues').append(box);
+}
+
+// Rumour game
+let total = 1, fresh = 1, round = 0;
+function show() {
+  $('crowd').textContent = `Round ${round}: ${total.toLocaleString()} believers` +
+    (total >= 1000000 ? '. A million people, and not one new piece of evidence.' : '');
+}
+$('n').oninput = () => $('nText').textContent = $('n').value;
+$('spread').onclick = () => {
+  if (total >= 1000000) return;
+  fresh *= Number($('n').value);
+  total += fresh;
+  round++;
+  show();
+};
+$('reset').onclick = () => { total = 1; fresh = 1; round = 0; show(); };
+show();
+
+// Trial: [statement, is it true?, why]
+const facts = [
+  ['The Bavarian Illuminati really existed.', true, 'Founded in 1776.'],
+  ['Their founder used the code name Spartacus.', true, 'Weishaupt did.'],
+  ['The dollar bill eye was added by the Illuminati.', false, 'No evidence shows that.'],
+  ['Bavaria banned the group.', true, 'In the 1780s.'],
+  ['There is solid proof they run the world today.', false, 'None has been shown.']
+];
+let f = 0, right = 0;
+function ask() { $('q').textContent = f < facts.length ? facts[f][0] : `Trial over: ${right} of ${facts.length}. Reload to retry.`; }
+function answer(a) {
+  if (f >= facts.length) return;
+  const ok = a === facts[f][1];
+  if (ok) right++;
+  $('fb').textContent = (ok ? 'Correct. ' : 'Wrong. ') + facts[f][2];
+  f++; ask();
+}
+$('yes').onclick = () => answer(true);
+$('no').onclick = () => answer(false);
+ask();
+
+// Eye hunt
+let found, began;
+function board() {
+  $('grid').innerHTML = '';
+  const eye = Math.floor(Math.random() * 30);
+  for (let i = 0; i < 30; i++) {
+    const b = document.createElement('button');
+    b.textContent = i === eye ? '👁' : '▲';
+    b.style.width = '3.2em';
+    if (i === eye) b.onclick = () => {
+      found++;
+      if (found < 5) { $('time').textContent = `Found ${found} of 5`; board(); }
+      else { $('grid').innerHTML = ''; $('time').textContent = `All five in ${((Date.now() - began) / 1000).toFixed(1)} s`; }
+    };
+    $('grid').append(b);
+  }
+}
+$('hunt').onclick = () => { found = 0; began = Date.now(); $('time').textContent = 'Go!'; board(); };
+
+// Secret name: the same name always gives the same alias
+const aliases = ['Spartacus', 'Philo', 'Cato', 'Ajax', 'Brutus', 'Pythagoras'];
+function reveal() {
+  const me = $('me').value.trim();
+  if (!me) { $('alias').textContent = 'Type your name in the box first.'; return; }
+  const total = [...me].reduce((sum, c) => sum + c.charCodeAt(0), 0);
+  $('alias').textContent = `${me}, your secret name is ${aliases[total % aliases.length]}.`;
+}
+$('name').onclick = reveal;
+$('me').onkeydown = e => { if (e.key === 'Enter') reveal(); };
+
+// Scrambler: swap letters in pairs (ABCD becomes BADC)
+$('mix').onclick = () => {
+  $('secret').textContent = $('msg').value.replace(/(.)(.)/g, '$2$1');
+};
+
+// Conspiracy maker: random parts joined together
+const any = list => list[Math.floor(Math.random() * list.length)];
+$('make').onclick = () => {
+  $('theory').textContent = any(['Pigeons', 'Vending machines', 'Maths teachers', 'Traffic lights']) + ' secretly control ' +
+    any(['homework', 'the weather', 'your Wi-Fi', 'Mondays']) + '. Proof: ' +
+    any(['nobody has denied it.', 'you saw one yesterday.', 'there is no proof, which is suspicious.']);
+};
+</script>
+</body>
+</html>
