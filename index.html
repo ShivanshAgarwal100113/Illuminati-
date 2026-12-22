@@ -88,21 +88,20 @@
 <script>
 const $ = id => document.getElementById(id);
 
-// The eye follows your pointer
+
 document.onpointermove = e => {
   const x = (e.clientX / innerWidth - 0.5) * 24;
   const y = (e.clientY / innerHeight - 0.5) * 8;
   $('pupil').style.transform = `translate(${x}px, ${y}px)`;
 };
 
-// Password: PXM shifted back one letter is OWL
+
 $('enter').onclick = () => {
   $('door').textContent = $('code').value.trim().toUpperCase() === 'OWL'
     ? 'Welcome, initiate. The owl was one of their symbols.'
     : 'Wrong. Move each letter one step back in the alphabet.';
 };
 
-// Each clue: title, claim, check
 const clues = [
   ['1776', 'Founded in Bavaria on 1 May 1776. America declared independence two months later!', 'The group was real, but it was banned in the 1780s. The two events being close shows no link.'],
   ['The dollar', 'A pyramid, a watching eye and 1776 in Roman numerals. They printed it!', '1776 marks the Declaration of Independence. The eye was a common symbol of God watching.'],
@@ -117,7 +116,6 @@ for (const [title, claim, check] of clues) {
   $('clues').append(box);
 }
 
-// Rumour game
 let total = 1, fresh = 1, round = 0;
 function show() {
   $('crowd').textContent = `Round ${round}: ${total.toLocaleString()} believers` +
@@ -134,7 +132,6 @@ $('spread').onclick = () => {
 $('reset').onclick = () => { total = 1; fresh = 1; round = 0; show(); };
 show();
 
-// Trial: [statement, is it true?, why]
 const facts = [
   ['The Bavarian Illuminati really existed.', true, 'Founded in 1776.'],
   ['Their founder used the code name Spartacus.', true, 'Weishaupt did.'],
@@ -155,7 +152,6 @@ $('yes').onclick = () => answer(true);
 $('no').onclick = () => answer(false);
 ask();
 
-// Eye hunt
 let found, began;
 function board() {
   $('grid').innerHTML = '';
@@ -174,7 +170,6 @@ function board() {
 }
 $('hunt').onclick = () => { found = 0; began = Date.now(); $('time').textContent = 'Go!'; board(); };
 
-// Secret name: the same name always gives the same alias
 const aliases = ['Spartacus', 'Philo', 'Cato', 'Ajax', 'Brutus', 'Pythagoras'];
 function reveal() {
   const me = $('me').value.trim();
@@ -185,12 +180,10 @@ function reveal() {
 $('name').onclick = reveal;
 $('me').onkeydown = e => { if (e.key === 'Enter') reveal(); };
 
-// Scrambler: swap letters in pairs (ABCD becomes BADC)
 $('mix').onclick = () => {
   $('secret').textContent = $('msg').value.replace(/(.)(.)/g, '$2$1');
 };
 
-// Conspiracy maker: random parts joined together
 const any = list => list[Math.floor(Math.random() * list.length)];
 $('make').onclick = () => {
   $('theory').textContent = any(['Pigeons', 'Vending machines', 'Maths teachers', 'Traffic lights']) + ' secretly control ' +
